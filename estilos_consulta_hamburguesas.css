@@ -1,0 +1,252 @@
+/* ---------- BANNER COMO ENCABEZADO (HEADER) ---------- */
+.encabezado {
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    color: white;
+    padding: 20px 0;
+    text-align: center;
+}
+
+.logo-titulo {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 1rem;
+    flex-wrap: wrap;
+}
+
+.logo-titulo img {
+    width: 80px;
+    height: auto;
+}
+
+.logo-titulo h1 {
+    font-size: 2.2rem;
+    font-family: 'Segoe UI', Tahoma, sans-serif;
+    color: white;
+    margin: 0;
+    text-shadow: 2px 2px 5px black;
+}
+
+/* ---------- BARRA DE NAVEGACIÓN ---------- */
+.barra-nav {
+    position: sticky;
+    top: 0;
+    background-color: rgba(0, 0, 0, 0.85);
+    backdrop-filter: blur(10px);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0.5rem 2rem;
+    z-index: 1000;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.4);
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    flex-wrap: wrap;
+}
+
+.logo-menu-mobile {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.logo-nav {
+    color: white;
+    font-weight: 700;
+    font-size: 1.2rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    text-decoration: none;
+}
+
+.logo-nav i {
+    font-size: 1.5rem;
+}
+
+#btn-menu {
+    background: none;
+    border: none;
+    color: white;
+    font-size: 1.8rem;
+    cursor: pointer;
+    display: none;
+}
+
+.menu-izq, .menu-der {
+    display: flex;
+    align-items: center;
+    gap: 2rem;
+}
+
+.barra-nav a {
+    color: white;
+    text-decoration: none;
+    font-weight: 600;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    font-size: 0.9rem;
+    transition: color 0.3s ease, transform 0.2s ease;
+}
+
+.barra-nav a i {
+    font-size: 1.4rem;
+    margin-bottom: 4px;
+    transition: color 0.3s ease;
+}
+
+.barra-nav a:hover,
+.barra-nav a:focus {
+    color: #ff9900;
+    transform: scale(1.1);
+}
+
+.menu-der a {
+    flex-direction: row;
+    font-size: 1rem;
+    gap: 8px;
+    padding: 6px 12px;
+    border: 2px solid transparent;
+    border-radius: 20px;
+    background-color: #ff9900;
+    color: black;
+    font-weight: 700;
+    transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+.menu-der a:hover,
+.menu-der a:focus {
+    background-color: #cc7a00;
+    color: white;
+    border-color: #cc7a00;
+    transform: none;
+}
+
+/* ---------- GALERÍA ---------- */
+.galeria {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+    padding: 1rem 2rem;
+    background-color: #fff;
+}
+
+.galeria .item {
+    background-color: #fefefe;
+    border-radius: 10px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    text-align: center;
+    padding: 10px;
+    cursor: pointer;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.galeria .item img {
+    width: 100%;
+    height: 180px; /* Altura fija para uniformidad */
+    object-fit: contain; /* Asegura que no se recorte */
+    border-radius: 8px;
+    margin-bottom: 8px;
+    background-color: #f4f4f4; /* Fondo de imagen si no llena todo el espacio */
+}
+
+.galeria .item p {
+    margin: 5px 0;
+    font-weight: bold;
+    color: #222;
+}
+
+.galeria .item p.precio {
+    color: #e53935;
+    font-weight: 700;
+}
+
+.galeria .item:hover {
+    transform: scale(1.05);
+    box-shadow: 0 8px 25px rgba(255, 145, 0, 0.4);
+}
+
+/* ---------- RESPONSIVE ---------- */
+@media (max-width: 1024px) {
+    .galeria {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 600px) {
+    .galeria {
+        grid-template-columns: 1fr;
+    }
+
+    #btn-menu {
+        display: block;
+    }
+
+    .menu-izq {
+        flex-direction: column;
+        width: 100%;
+        background-color: rgba(0,0,0,0.9);
+        position: absolute;
+        top: 60px;
+        left: 0;
+        padding: 1rem 0;
+        border-radius: 0 0 10px 10px;
+        max-height: 0;
+        overflow: hidden;
+        transition: max-height 0.3s ease;
+        gap: 0;
+        z-index: 999;
+    }
+
+    .menu-izq.activo {
+        max-height: 300px;
+    }
+
+    .menu-izq a {
+        padding: 10px 0;
+        font-size: 1.1rem;
+        flex-direction: row;
+        justify-content: center;
+        gap: 10px;
+    }
+
+    .menu-der {
+        order: 3;
+        width: 100%;
+        justify-content: center;
+        margin-top: 10px;
+    }
+
+    .barra-nav {
+        padding: 0.5rem 1rem;
+    }
+}
+
+/* ---------- PIE DE PÁGINA ---------- */
+.pie-tabla {
+    background-color: black;
+    padding: 1rem 0;
+    color: white;
+    text-align: center;
+    width: 100%;
+    margin-top: 4rem;
+}
+
+.pie-tabla table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.pie-tabla td {
+    width: 50%;
+    padding: 0.5rem;
+    font-size: 14px;
+}
+
+/* ---------- CLASES COMPLEMENTARIAS ---------- */
+.CATEGORIA {
+    font-size: 13px;
+    color: #555;
+}

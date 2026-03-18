@@ -1,0 +1,99 @@
+/* ---------- ENCABEZADO ---------- */
+.encabezado {
+    background-image: url('../IMAGENES/fondo-header.png');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    padding: 1rem 2rem;
+    color: white;
+}
+
+.logo-titulo {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.logo-titulo img {
+    width: 80px;
+    height: auto;
+}
+
+.logo-titulo h1 {
+    color: rgb(245, 243, 240);
+    font-size: 28px;
+    margin: 0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/* ---------- BARRA DE NAVEGACIÓN ---------- */
+.barra-nav {
+    background-color: black;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 2rem;
+}
+
+.menu-izq {
+    display: flex;
+    gap: 1.5rem;
+}
+
+.menu-der a {
+    float: right;
+}
+
+.barra-nav a {
+    text-decoration: none;
+    color: white;
+    padding: 10px 15px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-weight: bold;
+    transition: background 0.3s;
+}
+
+.barra-nav a:hover {
+    background-color: rgb(189, 151, 81);
+    color: black;
+    border-radius: 5px;
+}
+
+/* ---------- CONTENIDO PRINCIPAL ---------- */
+.contenido-principal {
+    padding: 40px 20px;
+    min-height: 400px;
+    max-width: 1000px;
+    margin: auto;
+    text-align: center;
+}
+
+.contenido-principal p {
+    max-width: 600px;
+    margin: 20px auto;
+    font-size: 18px;
+    color: #333;
+}
+
+/* ---------- PIE DE PÁGINA ---------- */
+.pie-tabla {
+    background-color: black;
+    padding: 1rem 0;
+    color: white;
+    text-align: center;
+    width: 100%;
+    margin-top: 40px;
+}
+
+.pie-tabla table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.pie-tabla td {
+    width: 50%;
+    padding: 0.5rem;
+    font-size: 14px;
+}

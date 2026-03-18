@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8" />
+    <title>Burger Club Brothers - Iniciar Sesión</title>
+
+    <link rel="stylesheet" href="./CSS/estilos_iniciar_sesion.css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+</head>
+<body>
+
+    <header class="encabezado">
+        <div class="logo-titulo">
+            <a href="index.html">
+                <img src="./IMAGENES/TBD sin fondo.png" alt="Logo" />
+            </a>
+            <h1>BURGER CLUB BROTHERS</h1>
+        </div>
+    </header>
+
+    <div class="login-container">
+        <section class="login-form">
+            <h2>Iniciar Sesión</h2>
+            <form onsubmit="redirigirAlPerfil(event)">
+                <input type="email" name="email" placeholder="Correo Electrónico" required />
+                <input type="password" name="contrasena" placeholder="Contraseña" required />
+                <button type="submit">INICIAR</button>
+            </form>
+            <p>¿No tienes cuenta? <a href="crear_cuenta.html">Crear una cuenta</a></p>
+        </section>
+    </div>
+
+    <footer class="pie-tabla">
+        <div class="footer-content">
+            <div class="contacto">
+                <p>Contacto: contacto@theburgerdigital.com</p>
+                <p>Facebook: Burger Club Brothers</p>
+                <p>Instagram: Burger Club Brothers</p>
+                <p>WhatsApp: 5520873494</p>
+            </div>
+            <div class="copyright">
+                <p>&copy; 2025 Gutierrez Hernandez Enrique</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        function redirigirAlPerfil(event) {
+            event.preventDefault();
+
+            const email = event.target.email.value;
+            const contrasena = event.target.contrasena.value;
+
+            // Aquí podrías hacer validación con backend o usuario hardcodeado
+            // Para ejemplo, simplemente guardamos el email en localStorage
+            localStorage.setItem('usuarioActivo', email);
+
+            // Redirigir a perfil
+            window.location.href = "perfil.html";
+        }
+    </script>
+    
+</body>
+</html>

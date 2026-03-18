@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <title>Perfil - Burger Club Brothers</title>
+  <link rel="stylesheet" href="css/perfil.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+</head>
+<body>
+
+  <!-- ENCABEZADO -->
+  <header class="encabezado" style="background-image: url('./IMAGENES/banner2.png');">
+    <div class="logo-titulo">
+      <a href="Burger Club Brothers.html">
+        <img src="./IMAGENES/TBD sin fondo.png" alt="Logo" />
+      </a>
+      <h1>BURGER CLUB BROTHERS</h1>
+    </div>
+  </header>
+
+  <!-- BARRA DE NAVEGACIÓN -->
+  <nav class="barra-nav">
+    <div class="logo-menu-mobile">
+      <button id="btn-menu" aria-label="Abrir menú">
+        <i class="fas fa-bars"></i>
+      </button>
+    </div>
+
+    <div class="menu-izq" id="menu">
+      <a href="index.html"><i class="fas fa-home"></i><span>Inicio</span></a>
+      <a href="menu.html"><i class="fas fa-utensils"></i><span>Menú</span></a>
+      <a href="promociones.html"><i class="fas fa-tags"></i><span>Promociones</span></a>
+      <a href="consultar.eventos.html"><i class="fas fa-calendar-alt"></i><span>Eventos</span></a>
+      <a href="#"><i class="fas fa-map-marker-alt"></i><span>Ubicación</span></a>
+      <a href="iniciar_sesion.html" class="btn-sesion" id="login-link">
+        <i class="fas fa-user"></i> Iniciar sesión
+      </a>
+    </div>
+  </nav>
+
+  <!-- CONTENIDO PERFIL -->
+  <main class="perfil-container">
+    <h2>Perfil de Usuario</h2>
+    <p><strong>Correo:</strong> <span id="correo-usuario">Cargando...</span></p>
+    <button id="cerrar-sesion">Cerrar sesión</button>
+  </main>
+
+  <!-- PIE -->
+  <footer class="pie-tabla">
+    <div class="info-contacto">
+      <p>Contacto: contacto@theburgerdigital.com</p>
+      <p>Facebook: Burger Club Brothers</p>
+      <p>Instagram: @BurgerClubBrothers</p>
+      <p>WhatsApp: 5520873494</p>
+    </div>
+    <div class="derechos">
+      <p>&copy; 2025 The Burger Digital</p>
+    </div>
+  </footer>
+
+  <!-- SCRIPT MENÚ MÓVIL -->
+  <script>
+    const btnMenu = document.getElementById('btn-menu');
+    const menu = document.getElementById('menu');
+    btnMenu?.addEventListener('click', () => {
+      menu.classList.toggle('activo');
+    });
+  </script>
+
+  <!-- SCRIPT GESTIÓN DE SESIÓN -->
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      const correoElemento = document.getElementById('correo-usuario');
+      const cerrarSesionBtn = document.getElementById('cerrar-sesion');
+      const loginLink = document.getElementById('login-link');
+
+      const usuarioActivo = localStorage.getItem('usuarioActivo');
+
+      if (!usuarioActivo) {
+        // Redirigir a login si no hay usuario activo
+        window.location.href = "iniciar_sesion.html";
+        return;
+      }
+
+      // Mostrar correo usuario
+      correoElemento.textContent = usuarioActivo;
+
+      // Cambiar enlace login a saludo y deshabilitarlo
+      if (loginLink) {
+        loginLink.textContent = `Hola, ${usuarioActivo}`;
+        loginLink.href = "#";
+        loginLink.style.cursor = "default";
+        loginLink.classList.remove('btn-sesion');
+      }
+
+      // Función cerrar sesión
+      function cerrarSesion() {
+        if (confirm("¿Quieres cerrar sesión?")) {
+          localStorage.removeItem('usuarioActivo');
+          window.location.href = "index.html";
+        }
+      }
+
+      cerrarSesionBtn.addEventListener('click', cerrarSesion);
+    });
+  </script>
+
+</body>
+</html>

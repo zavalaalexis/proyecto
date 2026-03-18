@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8" />
+    <title>Crear Cuenta - Burger Club Brothers</title>
+    <link rel="stylesheet" href="./CSS/estilos_crear_cuenta.css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+</head>
+<body>
+
+    <!-- ENCABEZADO -->
+    <header class="encabezado" style="background-image: url('./IMAGENES/banner2.png'); background-size: cover; background-position: center; background-repeat: no-repeat; color: white; padding: 20px 0;">
+        <div class="logo-titulo">
+            <a href="index.html">
+                <img src="./IMAGENES/TBD sin fondo.png" alt="Logo" />
+            </a>
+            <h1>BURGER CLUB BROTHERS</h1>
+        </div>
+    </header>
+
+    <!-- FORMULARIO DE CREAR CUENTA -->
+    <section class="register-form">
+        <h2>Crear Cuenta</h2>
+        <form id="formCrearCuenta">
+
+            <!-- Nombre y Apellidos -->
+            <input type="text" name="nombre" placeholder="Nombre(s)" required />
+            <input type="text" name="apellido_paterno" placeholder="Apellido Paterno" required />
+            <input type="text" name="apellido_materno" placeholder="Apellido Materno" required />
+
+            <!-- Fecha de Nacimiento -->
+            <label for="fecha_nacimiento">Fecha de nacimiento:</label>
+            <input type="date" name="fecha_nacimiento" id="fecha_nacimiento" required />
+
+            <!-- Correo y Contraseña -->
+            <input type="email" name="email" placeholder="Correo Electrónico" required />
+            <input type="password" name="contrasena" placeholder="Contraseña" required />
+            <input type="password" name="confirmar_contrasena" placeholder="Confirmar Contraseña" required />
+
+            <!-- Botón -->
+            <button type="submit">Registrar</button>
+        </form>
+
+        <!-- Enlaces -->
+        <p>¿Ya tienes cuenta? <a href="iniciar_sesion.html">Iniciar Sesión</a></p>
+    </section>
+
+    <!-- PIE DE PÁGINA -->
+    <footer class="pie-tabla">
+        <table>
+            <tr>
+                <td>
+                    <p>Contacto: contacto@theburgerdigital.com</p>
+                    <p>Facebook: Burger Club Brothers</p>
+                    <p>Instagram: Burger Club Brothers</p>
+                    <p>WhatsApp: 5520873494</p>
+                </td>
+                <td>
+                    <p>&copy; 2025 BURGER CLUB BROTHERS</p>
+                </td>
+            </tr>
+        </table>
+    </footer>
+<script>
+document.getElementById('formCrearCuenta').addEventListener('submit', function(e) {
+    e.preventDefault();
+
+    const nombre = document.querySelector('input[name="nombre"]').value.trim();
+    const apellidoP = document.querySelector('input[name="apellido_paterno"]').value.trim();
+    const apellidoM = document.querySelector('input[name="apellido_materno"]').value.trim();
+    const fecha = document.getElementById('fecha_nacimiento').value;
+    const email = document.querySelector('input[name="email"]').value.trim();
+    const pass = document.querySelector('input[name="contrasena"]').value.trim();
+    const confirm = document.querySelector('input[name="confirmar_contrasena"]').value.trim();
+
+    if (pass !== confirm) {
+        alert("Las contraseñas no coinciden.");
+        return;
+    }
+
+    let usuarios = JSON.parse(localStorage.getItem("usuarios")) || [];
+
+    if (usuarios.some(u => u.email === email)) {
+        alert("El correo ya está registrado.");
+        return;
+    }
+
+    usuarios.push({ nombre, apellidoP, apellidoM, fecha, email, contrasena: pass });
+    localStorage.setItem("usuarios", JSON.stringify(usuarios));
+
+    alert("Cuenta creada exitosamente. Ahora inicia sesión.");
+    window.location.href = "iniciar_sesion.html";
+});
+</script>
+
+</body>
+</html>

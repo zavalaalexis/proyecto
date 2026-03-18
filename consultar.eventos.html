@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <title>Eventos - Burger Club Brothers</title>
+  <link rel="stylesheet" href="css/estilos_index.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <style>
+    
+  </style>
+</head>
+<body>
+
+  <!-- ENCABEZADO -->
+  <header class="encabezado" style="background-image: url('./IMAGENES/banner2.png');">
+    <div class="logo-titulo">
+      <a href="Burger Club Brothers.html">
+        <img src="./IMAGENES/TBD sin fondo.png" alt="Logo" />
+      </a>
+      <h1>BURGER CLUB BROTHERS</h1>
+    </div>
+  </header>
+
+   <!-- BARRA DE NAVEGACIÓN -->
+  <nav class="barra-nav">
+    <div class="logo-menu-mobile">
+      <button id="btn-menu" aria-label="Abrir menú">
+        <i class="fas fa-bars"></i>
+      </button>
+    </div>
+
+    <div class="menu-izq" id="menu">
+      <a href="index.html"><i class="fas fa-home"></i><span>Inicio</span></a>
+      <a href="menu.html"><i class="fas fa-utensils"></i><span>Menú</span></a>
+      <a href="promociones.html"><i class="fas fa-tags"></i><span>Promociones</span></a>
+      <a href="consultar.eventos.html"><i class="fas fa-calendar-alt"></i><span>Eventos</span></a>
+      <a href="#"><i class="fas fa-map-marker-alt"></i><span>Ubicación</span></a>
+
+      <!-- Link inicio sesión visible solo si NO hay usuario -->
+      <a href="iniciar_sesion.html" class="btn-sesion" id="login-link">
+        <i class="fas fa-user"></i> Iniciar sesión
+      </a>
+
+      <!-- Contenedor usuario activo, oculto inicialmente -->
+      <div id="usuario-activo" style="display:none; align-items:center; gap:8px; color:#fff; cursor:default;">
+        <i class="fas fa-user-circle"></i>
+        <span id="correo-usuario"></span>
+        <button id="cerrar-sesion" style="background:#ff9800; border:none; border-radius:8px; padding:5px 10px; cursor:pointer; color:#000; font-weight:bold;">Cerrar sesión</button>
+      </div>
+    </div>
+  </nav>
+  
+  <!-- GALERÍA DE EVENTOS -->
+  <section class="galeria">
+    <div class="item">
+      <a href="cons_boda.html">
+        <img src="./IMAGENES/boda.png" alt="BODAS" />
+        <p>BODAS</p>
+      </a>
+    </div>
+    <div class="item">
+      <a href="cons_xv.html">
+        <img src="./IMAGENES/XV Años.png" alt="XV AÑOS" />
+        <p>XV AÑOS</p>
+      </a>
+    </div>
+    <div class="item">
+      <a href="cons_babyshowers.html">
+        <img src="./IMAGENES/Baby Shower.png" alt="BABY SHOWERS" />
+        <p>BABY SHOWER</p>
+      </a>
+    </div>
+    <div class="item">
+      <a href="cons_aniversario.html">
+        <img src="./IMAGENES/aniversario.png" alt="ANIVERSARIO BURGERS" />
+        <p>ANIVERSARIO BURGERS</p>
+      </a>
+    </div>
+    <div class="item">
+      <a href="cons_cumpleaños.html">
+        <img src="./IMAGENES/cumpleaños.png" alt="CUMPLEAÑOS" />
+        <p>CUMPLEAÑOS</p>
+      </a>
+    </div>
+    <div class="item">
+      <a href="cons_reunionfam.html">
+        <img src="./IMAGENES/reunionfam.png" alt="REUNIÓN FAMILIAR" />
+        <p>REUNIÓN FAMILIAR</p>
+      </a>
+    </div>
+  </section>
+
+  <!-- PIE -->
+  <footer class="pie-tabla">
+    <div class="info-contacto">
+      <p>Contacto: contacto@theburgerdigital.com</p>
+      <p>Facebook: Burger Club Brothers</p>
+      <p>Instagram: @BurgerClubBrothers</p>
+      <p>WhatsApp: 5520873494</p>
+    </div>
+    <div class="derechos">
+      <p>&copy; 2025 Gutierrez Hernandez Enrique</p>
+    </div>
+  </footer>
+
+  <!-- SCRIPT MENÚ MÓVIL -->
+  <script>
+    const btnMenu = document.getElementById('btn-menu');
+    const menu = document.getElementById('menu');
+    btnMenu?.addEventListener('click', () => {
+      menu.classList.toggle('activo');
+    });
+  </script>
+
+  <!-- SCRIPT MOSTRAR USUARIO ACTIVO -->
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      const usuarioActivo = localStorage.getItem('usuarioActivo');
+      const loginLink = document.getElementById('login-link');
+      const usuarioSpan = document.getElementById('usuario-activo');
+      const correoUsuario = document.getElementById('correo-usuario');
+      const cerrarSesionBtn = document.getElementById('cerrar-sesion');
+
+      if (usuarioActivo) {
+        loginLink.style.display = 'none';
+        correoUsuario.textContent = usuarioActivo;
+        usuarioSpan.style.display = 'flex';
+
+        cerrarSesionBtn.addEventListener('click', () => {
+          if (confirm('¿Quieres cerrar sesión?')) {
+            localStorage.removeItem('usuarioActivo');
+            window.location.href = 'index.html';
+          }
+        });
+      } else {
+        loginLink.style.display = 'flex';
+        usuarioSpan.style.display = 'none';
+      }
+    });
+  </script>
+
+</body>
+</html>

@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Burger Club Brothers</title>
+    <link rel="stylesheet" href="./CSS/estilos_detalles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <style>
+        /* Estilos extra para vista de detalle */
+        .fila {
+            display: flex;
+            flex-wrap: wrap;
+            margin: 40px auto;
+            max-width: 1000px;
+            padding: 20px;
+            background-color: #f4f4f4;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+
+        .columna {
+            flex: 1;
+            padding: 20px;
+        }
+
+        .columna img {
+            max-width: 100%;
+            border-radius: 10px;
+        }
+
+        .columna h2 {
+            margin-bottom: 10px;
+        }
+
+        .columna p {
+            margin: 5px 0;
+        }
+
+        .btn-comprar {
+            display: inline-block;
+            margin-top: 15px;
+            padding: 10px 20px;
+            background-color: #28a745;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+
+        .btn-comprar:hover {
+            background-color: #218838;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ENCABEZADO -->
+    <header class="encabezado" style="
+        background-image: url('./IMAGENES/banner2.png');
+        background-size: cover;
+        background-position: center;
+        background-repeat: no-repeat;
+        color: white;
+        padding: 20px 0;">
+        <div class="logo-titulo">
+            <a href="Burger Club Brothers.html">
+                <img src="./IMAGENES/TBD sin fondo.png" alt="Logo">
+            </a>
+            <h1>BURGER CLUB BROTHERS</h1>
+        </div>
+    </header>
+
+    <!-- BARRA DE NAVEGACIÓN -->
+    <nav class="barra-nav">
+  <div class="logo-menu-mobile">
+    <a href="index.html" class="logo-nav">
+      <i class="fas fa-hamburger"></i> <!-- Ícono opcional -->
+      <span>Burger Club</span>
+    </a>
+    <button id="btn-menu" aria-label="Abrir menú">
+      <i class="fas fa-bars"></i>
+    </button>
+  </div>
+
+  <div class="menu-izq" id="menu">
+    <a href="index.html"><i class="fas fa-home"></i> Inicio</a>
+    <a href="menu.html"><i class="fas fa-utensils"></i> Menú</a>
+    <a href="promociones.html"><i class="fas fa-tags"></i> Promociones</a>
+    <a href="eventos.html"><i class="fas fa-calendar-alt"></i> Eventos</a>
+    <a href="#"><i class="fas fa-map-marker-alt"></i> Ubicación</a>
+  </div>
+  <div class="menu-der">
+    <a href="iniciar_sesion.html"><i class="fas fa-user"></i> Iniciar sesión</a>
+  </div>
+</nav>
+
+<script>
+  const btnMenu = document.getElementById('btn-menu');
+  const menu = document.getElementById('menu');
+
+  btnMenu.addEventListener('click', () => {
+    menu.classList.toggle('activo');
+  });
+</script>
+
+    <section class="fila">
+        <!-- Producto 1 -->
+        <div class="columna">
+            <img src="./IMAGENES/coca.png" alt="HOTDOG">
+        </div>
+        <div class="columna">
+            <h2>HOTDOG</h2>
+            <p><strong>Tipo de producto:</strong> REFRESCO </p>
+            <p><strong>Descripción:</strong>Coca-Cola es una bebida refrescante carbonatada de sabor dulce, reconocida mundialmente por su distintivo sabor y color oscuro. Fue creada en 1886 por el farmacéutico John S. Pemberton en Atlanta, Georgia, Estados Unidos. Su fórmula original contenía extractos de hojas de coca y nuez de cola, de donde deriva su nombre
+Hoy en día, Coca-Cola se produce a partir de una fórmula secreta que combina agua carbonatada, azúcar (o edulcorantes en sus versiones light o zero), colorante caramelo (E-150d), acidulantes (ácido fosfórico), aromatizantes naturales y cafeína.
+La bebida es conocida por su burbujeante efervescencia, su sabor único y su capacidad de acompañar comidas, refrescar y generar sensaciones de energía y disfrute. Se presenta en diferentes envases: latas, botellas de vidrio o PET, y se encuentra disponible en distintos tamaños.
+Coca-Cola es más que una bebida: es una de las marcas más valiosas del mundo y un ícono de la cultura popular global.</p>
+            <p><strong>precio</strong>$35</p>
+                <div>
+                <button class="btn-comprar">Comprar</button>
+            </div>
+        </div>
+    </section>
+    <hr style="margin: 40px 0;"> <!-- Separador entre productos -->
+
+    <!-- PIE DE PÁGINA -->
+    <footer class="pie-tabla">
+        <table>
+            <tr>
+                <td>
+                    <p>Contacto: contacto@theburgerdigital.com</p>
+                    <p>Facebook: Burger Club Brothers</p>
+                    <p>Instagram: Burger Club Brothers</p>
+                    <p>WhatsApp: 5520873494</p>
+                </td>
+                <td>
+                    <p>&copy; 2025 HERNANDEZ SALINAS ANGEL URIEL</p>
+                </td>
+            </tr>
+        </table>
+    </footer>
+
+</body>
+</html>

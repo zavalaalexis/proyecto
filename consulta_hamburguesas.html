@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Burger Club Brothers</title>
+    <link rel="stylesheet" href="./CSS/estilos_consulta_hamburguesas.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body>
+
+    <!-- ENCABEZADO -->
+    <header class="encabezado" style="
+        background-image: url('./IMAGENES/banner2.png');
+        background-size: cover;
+        background-position: center;
+        background-repeat: no-repeat;
+        color: white;
+        padding: 20px 0;">
+        <div class="logo-titulo">
+            <a href="Burger Club Brothers.html">
+                <img src="./IMAGENES/TBD sin fondo.png" alt="Logo">
+            </a>
+            <h1>BURGER CLUB BROTHERS</h1>
+        </div>
+    </header>
+
+    <!-- BARRA DE NAVEGACIÓN -->
+    <nav class="barra-nav">
+    <div class="logo-menu-mobile">
+    <a href="index.html" class="logo-nav">
+    <i class="fas fa-hamburger"></i> <!-- Ícono opcional -->
+    <span>Burger Club</span>
+    </a>
+    <button id="btn-menu" aria-label="Abrir menú">
+    <i class="fas fa-bars"></i>
+    </button>
+    </div>
+
+    <div class="menu-izq" id="menu">
+    <a href="index.html"><i class="fas fa-home"></i> Inicio</a>
+    <a href="menu.html"><i class="fas fa-utensils"></i> Menú</a>
+    <a href="promociones.html"><i class="fas fa-tags"></i> Promociones</a>
+    <a href="eventos.html"><i class="fas fa-calendar-alt"></i> Eventos</a>
+    <a href="#"><i class="fas fa-map-marker-alt"></i> Ubicación</a>
+     <a href="iniciar_sesion.html"><i class="fas fa-user"></i> Iniciar sesión</a>
+  </div>
+  <div class="menu-der">
+  </div>
+</nav>
+
+<script>
+  const btnMenu = document.getElementById('btn-menu');
+  const menu = document.getElementById('menu');
+
+  btnMenu.addEventListener('click', () => {
+    menu.classList.toggle('activo');
+  });
+</script>
+
+    <!-- GALERÍA -->
+    <section class="galeria">
+        <div class="item">
+            <a href="consulta_hamburguesaclasica.html">
+                <img src="./IMAGENES/clasicaa.png" alt="HAMBURGUESA CLASICA">
+                <p>HAMBURGUESA CLASICA</p>
+                </a>
+        </div>
+        <div class="item">
+            <a href="consulta_haburguesashawaiana.html">
+            <img src="./IMAGENES/hawaiaana.png" alt="HAMBURGUESA HAWAIANA">
+            <p>HAMBRUGUESA HAWAIANA</p>
+            </a>
+        </div>
+        <div class="item">
+             <a href="consulta_hamburguesasmestiza.html">
+            <img src="./IMAGENES/mestizas.png" alt="HAMBURGUESA MESTIZA">
+            <p>HAMBURGUESA MESTIZA</p>
+            </a>
+        </div>
+        <div class="item">
+             <a href="consulta_hamburguesasmgana.html">
+            <img src="./IMAGENES/magna.png" alt="HAMBURGUESA MAGMA">
+            <p>HAMBURGUESA MAGMA</p>
+            </a>
+        </div>
+        <div class="item">
+             <a href="consulta_hamburguesaslagemela.html">
+            <img src="./IMAGENES/la gemela.png" alt="HAMBURGUESA LA GEMELA">
+            <p>HAMBURGUESA LA GEMELA</p>
+            </a>
+        </div>
+        <div class="item">
+             <a href="consulta_hamburguesasluoisana.html">
+            <img src="./IMAGENES/loui.png" alt="HAMBURGUESA LOUISANA">
+            <p>HAMBURGUESA LOUISANA</p>
+            </a>
+        </div>
+    </section>
+
+    <!-- PIE DE PÁGINA -->
+    <footer class="pie-tabla">
+        <table>
+            <tr>
+                <td>
+                    <p>Contacto: contacto@theburgerdigital.com</p>
+                    <p>Facebook: Burger Club Brothers</p>
+                    <p>Instagram: Burger Club Brothers</p>
+                    <p>WhatsApp: 5520873494</p>
+                </td>
+                <td>
+                    <p>&copy; 2025 The Burger Digital</p>
+                    <p>&copy; ESTRELLA CORTES NAVARRETE</p>
+                </td>
+            </tr>
+        </table>
+    </footer>
+
+</body>
+</html>

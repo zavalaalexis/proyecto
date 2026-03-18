@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Burger Club Brothers</title>
+    <link rel="stylesheet" href="./CSS/estilos_promociones.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <style>
+
+        .grid-promos {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            grid-auto-rows: 230px;
+            gap: 20px;
+            padding: 100px;
+            max-width: 1300px;
+            margin: auto;
+            background-color: rgba(255, 255, 255, 0.9); /* para mejor legibilidad */
+            border-radius: 12px;
+        }
+
+        .promo {
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 4px 10px rgba(27, 25, 25, 0.1);
+        }
+
+        .promo img {
+            width: 100%;
+            height: auto;
+            object-fit: contain;
+            display: block;
+            cursor: pointer;
+            transition: transform 0.3s ease;
+        }
+
+        .promo img:hover {
+            transform: scale(1.05);
+        }
+
+        .tarjeta1 { grid-column: span 2; grid-row: span 2; }
+        .tarjeta2, .tarjeta3, .tarjeta4, .tarjeta5, .tarjeta6 {
+            grid-column: span 1;
+            grid-row: span 1;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ENCABEZADO -->
+    <header class="encabezado" style="
+        background-image: url('./IMAGENES/banner2.png');
+        background-size: cover;
+        background-position: center;
+        background-repeat: no-repeat;
+        color: white;
+        padding: 20px 0;">
+        <div class="logo-titulo">
+            <a href="Burger Club Brothers.html">
+                <img src="./IMAGENES/TBD sin fondo.png" alt="Logo">
+            </a>
+            <h1>BURGER CLUB BROTHERS</h1>
+        </div>
+    </header>
+
+    <!-- BARRA DE NAVEGACIÓN -->
+    <nav class="barra-nav">
+    <div class="logo-menu-mobile">
+    <button id="btn-menu" aria-label="Abrir menú">
+        <i class="fas fa-bars"></i>
+        </button>
+    </div>
+
+    <div class="menu-izq" id="menu">
+    <a href="index.html"><i class="fas fa-home"></i><span>Inicio</span></a>
+    <a href="menu.html"><i class="fas fa-utensils"></i><span>Menú</span></a>
+    <a href="promociones.html"><i class="fas fa-tags"></i><span>Promociones</span></a>
+    <a href="consultar.eventos.html"><i class="fas fa-calendar-alt"></i><span>Eventos</span></a>
+    <a href="#"><i class="fas fa-map-marker-alt"></i><span>Ubicación</span></a>
+    <!-- Link inicio sesión visible solo si NO hay usuario -->
+    <a href="iniciar_sesion.html" class="btn-sesion" id="login-link">
+    <i class="fas fa-user"></i> Iniciar sesión
+    </a>
+
+    <!-- Contenedor usuario activo, oculto inicialmente -->
+    <div id="usuario-activo" style="display:none; align-items:center; gap:8px; color:#fff; cursor:default;">
+        <i class="fas fa-user-circle"></i>
+        <span id="correo-usuario"></span>
+        <button id="cerrar-sesion" style="background:#ff9800; border:none; border-radius:8px; padding:5px 10px; cursor:pointer; color:#000; font-weight:bold;">Cerrar sesión</button>
+    </div>
+    </div>
+    </nav>
+
+
+    <!-- PROMOCIONES  -->
+    <section class="grid-promos">
+        <div class="promo tarjeta1">
+            <a href="consulta_hamburguesas.html">
+                <img src="./IMAGENES/promocion.png" alt="hamburgesa">
+            </a>
+        </div>
+        <div class="promo tarjeta2">
+            <a href="consulta_complementos.html">
+                <img src="./IMAGENES/complementos.png" alt="complementos">
+            </a>
+        </div>
+        <div class="promo tarjeta3">
+            <a href="consulta_hotdogs.html">
+                <img src="./IMAGENES/hotdogPROMO.png" alt="HOTDOG">
+            </a>
+        </div>
+        <div class="promo tarjeta4">
+            <a href="MALTEADA.HTML">
+                <img src="./IMAGENES/malteada.png" alt="malteada">
+            </a>
+        </div>
+        <div class="promo tarjeta5">
+            <a href="consultar_postres.html">
+                <img src="./IMAGENES/donasPROMO.png" alt="DONAS ">
+            </a>
+        </div>
+        <div class="promo tarjeta6">
+            <a href="alitas y bonnedles.html">
+                <img src="./IMAGENES/ALITAS.png" alt="ALITAS">
+            </a>
+        </div>
+    </section>
+
+    <!-- PIE DE PÁGINA -->
+    <footer class="pie-tabla">
+        <table>
+            <tr>
+                <td>
+                    <p>Contacto: contacto@theburgerdigital.com</p>
+                    <p>Facebook: Burger Club Brothers</p>
+                    <p>Instagram: Burger Club Brothers</p>
+                    <p>WhatsApp: 5520873494</p>
+                </td>
+                <td>
+                    <p>&copy; 2025 HERNANDEZ SALINAS ANGEL URIEL</p>
+                </td>
+            </tr>
+        </table>
+    </footer>
+
+</body>
+</html>
+
+<!-- SCRIPT MENÚ MÓVIL -->
+  <script>
+    const btnMenu = document.getElementById('btn-menu');
+    const menu = document.getElementById('menu');
+    btnMenu?.addEventListener('click', () => {
+      menu.classList.toggle('activo');
+    });
+  </script>
+
+  <!-- SCRIPT PARA GESTIÓN DE SESIÓN -->
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      const usuarioActivo = localStorage.getItem('usuarioActivo');
+      const loginLink = document.getElementById('login-link');
+      const usuarioDiv = document.getElementById('usuario-activo');
+      const correoUsuario = document.getElementById('correo-usuario');
+      const cerrarSesionBtn = document.getElementById('cerrar-sesion');
+
+      if (usuarioActivo) {
+        loginLink.style.display = 'none';
+        usuarioDiv.style.display = 'flex';
+        correoUsuario.textContent = usuarioActivo;
+
+        cerrarSesionBtn.addEventListener('click', () => {
+          if(confirm("¿Cerrar sesión?")) {
+            localStorage.removeItem('usuarioActivo');
+            location.reload();
+          }
+        });
+      } else {
+        loginLink.style.display = 'flex';
+        usuarioDiv.style.display = 'none';
+      }
+    });
+  </script>
+
+</body>
+</html>

@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Burger Club Brothers</title>
+    <link rel="stylesheet" href="./CSS/estilos_detalles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <style>
+        /* Estilos extra para vista de detalle */
+        .fila {
+            display: flex;
+            flex-wrap: wrap;
+            margin: 40px auto;
+            max-width: 1000px;
+            padding: 20px;
+            background-color: #f4f4f4;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+
+        .columna {
+            flex: 1;
+            padding: 20px;
+        }
+
+        .columna img {
+            max-width: 100%;
+            border-radius: 10px;
+        }
+
+        .columna h2 {
+            margin-bottom: 10px;
+        }
+
+        .columna p {
+            margin: 5px 0;
+        }
+
+        .btn-comprar {
+            display: inline-block;
+            margin-top: 15px;
+            padding: 10px 20px;
+            background-color: #28a745;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+
+        .btn-comprar:hover {
+            background-color: #218838;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ENCABEZADO -->
+    <header class="encabezado" style="
+        background-image: url('./IMAGENES/banner2.png');
+        background-size: cover;
+        background-position: center;
+        background-repeat: no-repeat;
+        color: white;
+        padding: 20px 0;">
+        <div class="logo-titulo">
+            <a href="Burger Club Brothers.html">
+                <img src="./IMAGENES/TBD sin fondo.png" alt="Logo">
+            </a>
+            <h1>BURGER CLUB BROTHERS</h1>
+        </div>
+    </header>
+
+    <!-- BARRA DE NAVEGACIÓN -->
+    <nav class="barra-nav">
+    <div class="logo-menu-mobile">
+    <button id="btn-menu" aria-label="Abrir menú">
+        <i class="fas fa-bars"></i>
+    </button>
+    </div>
+
+    <div class="menu-izq" id="menu">
+    <a href="index.html"><i class="fas fa-home"></i><span>Inicio</span></a>
+    <a href="menu.html"><i class="fas fa-utensils"></i><span>Menú</span></a>
+    <a href="promociones.html"><i class="fas fa-tags"></i><span>Promociones</span></a>
+    <a href="consultar.eventos.html"><i class="fas fa-calendar-alt"></i><span>Eventos</span></a>
+    <a href="#"><i class="fas fa-map-marker-alt"></i><span>Ubicación</span></a>
+
+    <!-- Link inicio sesión visible solo si NO hay usuario -->
+    <a href="iniciar_sesion.html" class="btn-sesion" id="login-link">
+        <i class="fas fa-user"></i> Iniciar sesión
+    </a>
+
+    <!-- Contenedor usuario activo, oculto inicialmente -->
+    <div id="usuario-activo" style="display:none; align-items:center; gap:8px; color:#fff; cursor:default;">
+        <i class="fas fa-user-circle"></i>
+        <span id="correo-usuario"></span>
+        <button id="cerrar-sesion" style="background:#ff9800; border:none; border-radius:8px; padding:5px 10px; cursor:pointer; color:#000; font-weight:bold;">Cerrar sesión</button>
+    </div>
+    </div>
+</nav>
+
+    <section class="fila">
+        <!-- Producto 1 -->
+        <div class="columna">
+            <img src="./IMAGENES/tacos2.png" alt="ALITAS">
+        </div>
+        <div class="columna">
+            <h2>ALIAS BBQ</h2>
+            <p><strong>Tipo de producto:</strong> TACOS </p>
+            <p><strong>Descripción:</strong>os tacos son un platillo tradicional mexicano que consiste en una tortilla de maíz o harina rellena de diversos ingredientes, como carne asada, al pastor, barbacoa, carnitas, pollo, chorizo, vegetales o mariscos. Se sirven generalmente calientes y se acompañan con salsas, cebolla, cilantro, limón, y guarniciones como nopales o frijoles.
+Su versatilidad, sabor y practicidad los convierten en uno de los alimentos más representativos de México, disfrutados tanto en puestos callejeros como en restaurantes gourmet.</p>
+            <p><strong>precio</strong>$75</p>
+                <div>
+                <button class="btn-comprar">Comprar</button>
+            </div>
+        </div>
+    </section>
+    <hr style="margin: 40px 0;"> <!-- Separador entre productos -->
+
+    <!-- PIE DE PÁGINA -->
+    <footer class="pie-tabla">
+        <table>
+            <tr>
+                <td>
+                    <p>Contacto: contacto@theburgerdigital.com</p>
+                    <p>Facebook: Burger Club Brothers</p>
+                    <p>Instagram: Burger Club Brothers</p>
+                    <p>WhatsApp: 5520873494</p>
+                </td>
+                <td>
+                    <p>&copy; 2025 HERNANDEZ SALINAS ANGEL URIEL</p>
+                </td>
+            </tr>
+        </table>
+    </footer>
+
+    <!-- SCRIPT PARA GESTIÓN DE SESIÓN -->
+    <script>
+    document.addEventListener("DOMContentLoaded", () => {
+    const usuarioActivo = localStorage.getItem('usuarioActivo');
+    const loginLink = document.getElementById('login-link');
+    const usuarioDiv = document.getElementById('usuario-activo');
+    const correoUsuario = document.getElementById('correo-usuario');
+    const cerrarSesionBtn = document.getElementById('cerrar-sesion');
+
+    if (usuarioActivo) {
+        loginLink.style.display = 'none';
+        usuarioDiv.style.display = 'flex';
+        correoUsuario.textContent = usuarioActivo;
+
+        cerrarSesionBtn.addEventListener('click', () => {
+            if(confirm("¿Cerrar sesión?")) {
+            localStorage.removeItem('usuarioActivo');
+            location.reload();
+        }
+        });
+        } else {
+        loginLink.style.display = 'flex';
+        usuarioDiv.style.display = 'none';
+    }
+    });
+    </script>
+
+</body>
+</html>
+</body>
+</html>
